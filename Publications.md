@@ -1,6 +1,6 @@
 # Publications #
 
-The following are examples of how to publish data for the friendships package
+The following are examples of how to publish data for the friendships package using `tmeasday:publish-with-relations`
 
 ```javascript
 //Publish friend records with their related user records
