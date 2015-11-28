@@ -3,6 +3,22 @@
 The following are examples of how to publish data for the friendships package using `tmeasday:publish-with-relations`
 
 ```javascript
+//Setup a schema so we can check the arguments to ensure application security
+var publicationOptionsSchema = new SimpleSchema({
+    limit:{
+        type:Number,
+        optional:true
+    },
+    skip:{
+       type:Number,
+       optional:true 
+    },
+    sort:{
+       type:Number,
+       optional:true 
+    }
+});
+
 //Publish friend records with their related user records
 Meteor.publish("friends", function (options) {
     if(!this.userId){
@@ -11,10 +27,7 @@ Meteor.publish("friends", function (options) {
 
     options = options || {};
 
-    //only allow the limit and skip options
-    options = _.pick(options, "limit", "skip", "sort");
-
-
+    check(options, publicationOptionsSchema);
 
     Meteor.publishWithRelations({
         handle: this,
@@ -36,8 +49,7 @@ Meteor.publish('friendRequests', function(options){
 
     options = options || {};
 
-    //only allow the limit and skip options
-    options = _.pick(options, "limit", "skip", "sort");
+    check(options, publicationOptionsSchema);
 
     Meteor.publishWithRelations({
         handle: this,
@@ -60,8 +72,7 @@ Meteor.publish('ignoredFriendRequests', function(options){
 
     options = options || {};
 
-    //only allow the limit and skip options
-    options = _.pick(options, "limit", "skip", "sort");
+    check(options, publicationOptionsSchema);
 
     Meteor.publishWithRelations({
         handle: this,
@@ -84,8 +95,7 @@ Meteor.publish('outgoingFriendRequests', function(options){
 
     options = options || {};
 
-    //only allow the limit and skip options
-    options = _.pick(options, "limit", "skip", "sort");
+    check(options, publicationOptionsSchema);
 
     Meteor.publishWithRelations({
         handle: this,
